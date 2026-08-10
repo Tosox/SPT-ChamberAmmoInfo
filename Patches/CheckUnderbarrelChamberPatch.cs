@@ -11,18 +11,18 @@ namespace Tosox.ChamberAmmoInfo.Patches
         protected override MethodBase GetTargetMethod()
         {
             return AccessTools.Method(
-                typeof(Player.FirearmController.GClass2040),
-                nameof(Player.FirearmController.GClass2040.CheckChamber)
+                typeof(Player.FirearmController.LauncherIdling),
+                nameof(Player.FirearmController.LauncherIdling.CheckChamber)
             );
         }
 
         [PatchPostfix]
-        public static void PatchPostfix(Player.FirearmController.GClass2040 __instance, bool __result)
+        public static void PatchPostfix(Player.FirearmController.LauncherIdling __instance, bool __result)
         {
-            if (!__instance.Player_0.IsYourPlayer || !__result)
+            if (!__instance.Player.IsYourPlayer || !__result)
                 return;
 
-            var launcher = __instance.LauncherItemClass;
+            var launcher = __instance._launcher;
             var details = AmmoDetailsHelper.JoinChambers(launcher.Chambers);
 
             AmmoDetailsHelper.Show(details);
