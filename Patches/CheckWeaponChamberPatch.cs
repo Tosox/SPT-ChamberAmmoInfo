@@ -44,8 +44,12 @@ namespace Tosox.ChamberAmmoInfo.Patches
             }
             else
             {
+                // Exclude weapons with no chamber and magazine like signal flares
+                if (weapon.GetMagazineSlot() == null)
+                    return;
+
                 var lastCartridge = weapon.GetCurrentMagazine()?.Cartridges?.Last as Ammo;
-                details = lastCartridge?.Name.Localized(null) ?? string.Empty;
+                details = lastCartridge?.Name.Localized() ?? "Empty".Localized();
             }
 
             AmmoDetailsHelper.Show(details);
