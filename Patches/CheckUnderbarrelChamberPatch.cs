@@ -6,7 +6,7 @@ using Tosox.ChamberAmmoInfo.Helpers;
 
 namespace Tosox.ChamberAmmoInfo.Patches
 {
-    public class CheckUnderbarrelChamberPatch : ModulePatch
+    internal class CheckUnderbarrelChamberPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {

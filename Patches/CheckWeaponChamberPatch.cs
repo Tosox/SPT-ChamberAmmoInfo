@@ -7,7 +7,7 @@ using Tosox.ChamberAmmoInfo.Helpers;
 
 namespace Tosox.ChamberAmmoInfo.Patches
 {
-    public class CheckWeaponChamberPatch : ModulePatch
+    internal class CheckWeaponChamberPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {

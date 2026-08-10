@@ -6,12 +6,12 @@ namespace Tosox.ChamberAmmoInfo
     [BepInPlugin("de.tosox.chamberammoinfo", PluginName, PluginVersion)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string PluginName = "Chamber Ammo Info";
-        public const string PluginVersion = "1.1.0";
-        public const string PluginAuthor = "Tosox";
-        public const string PluginSource = "https://github.com/Tosox/SPT-ChamberAmmoInfo";
+        internal const string PluginName = "Chamber Ammo Info";
+        internal const string PluginVersion = "1.1.0";
+        internal const string PluginAuthor = "Tosox";
+        internal const string PluginSource = "https://github.com/Tosox/SPT-ChamberAmmoInfo";
 
-        public void Awake()
+        internal void Awake()
         {
             new CheckWeaponChamberPatch().Enable();
             new CheckUnderbarrelChamberPatch().Enable();

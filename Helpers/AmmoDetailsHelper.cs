@@ -6,12 +6,12 @@ using System.Collections.Generic;
 
 namespace Tosox.ChamberAmmoInfo.Helpers
 {
-    public class AmmoDetailsHelper
+    internal class AmmoDetailsHelper
     {
         private static AccessTools.FieldRef<EftBattleUIScreen, IBattleUIScreenController> _screenControllerRef;
         private static AccessTools.FieldRef<EftBattleUIScreen, AmmoCountPanel> _ammoCountPanelRef;
 
-        public static void Show(string details)
+        internal static void Show(string details)
         {
             if (string.IsNullOrEmpty(details))
                 return;
@@ -36,7 +36,7 @@ namespace Tosox.ChamberAmmoInfo.Helpers
             ammoCountPanel.Show(null, details);
         }
 
-        public static string JoinChambers(Slot[] chambers)
+        internal static string JoinChambers(Slot[] chambers)
         {
             if (chambers == null || chambers.Length == 0)
                 return string.Empty;
