@@ -1,4 +1,5 @@
-﻿using EFT.InventoryLogic;
+﻿using EFT;
+using EFT.InventoryLogic;
 using EFT.UI;
 using HarmonyLib;
 using System.Collections.Generic;
@@ -7,7 +8,7 @@ namespace Tosox.ChamberAmmoInfo.Helpers
 {
     public class AmmoDetailsHelper
     {
-        private static AccessTools.FieldRef<EftBattleUIScreen, GInterface472> _screenControllerRef;
+        private static AccessTools.FieldRef<EftBattleUIScreen, IBattleUIScreenController> _screenControllerRef;
         private static AccessTools.FieldRef<EftBattleUIScreen, AmmoCountPanel> _ammoCountPanelRef;
 
         public static void Show(string details)
@@ -20,7 +21,7 @@ namespace Tosox.ChamberAmmoInfo.Helpers
                 return;
 
             if (_screenControllerRef == null)
-                _screenControllerRef = AccessTools.FieldRefAccess<EftBattleUIScreen, GInterface472>("ScreenController");
+                _screenControllerRef = AccessTools.FieldRefAccess<EftBattleUIScreen, IBattleUIScreenController>("ScreenController");
             if (_ammoCountPanelRef == null)
                 _ammoCountPanelRef = AccessTools.FieldRefAccess<EftBattleUIScreen, AmmoCountPanel>("_ammoCountPanel");
 
@@ -43,9 +44,9 @@ namespace Tosox.ChamberAmmoInfo.Helpers
             var cartridgeDetails = new List<string>();
             foreach (var chamber in chambers)
             {
-                var ammoItem = chamber.ContainedItem as AmmoItemClass;
-                var ammoName = ammoItem?.Name.Localized(null);
-                cartridgeDetails.Add(string.IsNullOrEmpty(ammoName) ? "Empty".Localized(null) : ammoName);
+                var ammoItem = chamber.ContainedItem as Ammo;
+                var ammoName = ammoItem?.Name.Localized();
+                cartridgeDetails.Add(string.IsNullOrEmpty(ammoName) ? "Empty".Localized() : ammoName);
             }
 
             return cartridgeDetails.Count > 0

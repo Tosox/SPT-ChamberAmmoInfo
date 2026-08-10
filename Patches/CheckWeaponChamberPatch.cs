@@ -12,30 +12,30 @@ namespace Tosox.ChamberAmmoInfo.Patches
         protected override MethodBase GetTargetMethod()
         {
             return AccessTools.Method(
-                typeof(Player.FirearmController.GClass2037),
-                nameof(Player.FirearmController.GClass2037.CheckChamber)
+                typeof(Player.FirearmController.Idling),
+                nameof(Player.FirearmController.Idling.CheckChamber)
             );
         }
 
         [PatchPrefix]
-        public static void PatchPrefix(Player.FirearmController.GClass2037 __instance, ref bool __state)
+        public static void PatchPrefix(Player.FirearmController.Idling __instance, ref bool __state)
         {
             __state = false;
 
-            if (!__instance.Player_0.IsYourPlayer)
+            if (!__instance.Player.IsYourPlayer)
                 return;
 
-            var weapon = __instance.Weapon_0;
+            var weapon = __instance.Weapon;
             __state = (weapon.MalfState.State == Weapon.EMalfunctionState.None);
         }
 
         [PatchPostfix]
-        public static void PatchPostfix(Player.FirearmController.GClass2037 __instance, bool __result, bool __state)
+        public static void PatchPostfix(Player.FirearmController.Idling __instance, bool __result, bool __state)
         {
-            if (!__instance.Player_0.IsYourPlayer || !__result || !__state)
+            if (!__instance.Player.IsYourPlayer || !__result || !__state)
                 return;
 
-            var weapon = __instance.Weapon_0;
+            var weapon = __instance.Weapon;
 
             string details;
             if (weapon.HasChambers)
@@ -44,7 +44,7 @@ namespace Tosox.ChamberAmmoInfo.Patches
             }
             else
             {
-                var lastCartridge = weapon.GetCurrentMagazine()?.Cartridges?.Last as AmmoItemClass;
+                var lastCartridge = weapon.GetCurrentMagazine()?.Cartridges?.Last as Ammo;
                 details = lastCartridge?.Name.Localized(null) ?? string.Empty;
             }
 
