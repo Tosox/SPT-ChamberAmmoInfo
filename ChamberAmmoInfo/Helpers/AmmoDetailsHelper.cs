@@ -1,16 +1,13 @@
 ﻿using EFT;
 using EFT.InventoryLogic;
 using EFT.UI;
-using HarmonyLib;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using System.Collections.Generic;
 
 namespace Tosox.ChamberAmmoInfo.Helpers
 {
     internal class AmmoDetailsHelper
     {
-        private static AccessTools.FieldRef<EftBattleUIScreen, IBattleUIScreenController> _screenControllerRef;
-        private static AccessTools.FieldRef<EftBattleUIScreen, AmmoCountPanel> _ammoCountPanelRef;
-
         internal static void Show(string details)
         {
             if (string.IsNullOrEmpty(details))
@@ -20,13 +17,8 @@ namespace Tosox.ChamberAmmoInfo.Helpers
             if (battleUIScreen == null)
                 return;
 
-            if (_screenControllerRef == null)
-                _screenControllerRef = AccessTools.FieldRefAccess<EftBattleUIScreen, IBattleUIScreenController>("ScreenController");
-            if (_ammoCountPanelRef == null)
-                _ammoCountPanelRef = AccessTools.FieldRefAccess<EftBattleUIScreen, AmmoCountPanel>("_ammoCountPanel");
-
-            var screenController = _screenControllerRef(battleUIScreen);
-            var ammoCountPanel = _ammoCountPanelRef(battleUIScreen);
+            var screenController = battleUIScreen.ScreenController;
+            var ammoCountPanel = battleUIScreen._ammoCountPanel;
             if (screenController == null || ammoCountPanel == null)
                 return;
 
@@ -36,7 +28,7 @@ namespace Tosox.ChamberAmmoInfo.Helpers
             ammoCountPanel.Show(null, details);
         }
 
-        internal static string JoinChambers(Slot[] chambers)
+        internal static string JoinChambers(Il2CppReferenceArray<Slot> chambers)
         {
             if (chambers == null || chambers.Length == 0)
                 return string.Empty;
