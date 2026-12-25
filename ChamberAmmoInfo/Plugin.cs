@@ -1,22 +1,19 @@
-﻿using BepInEx;
+using BepInEx;
+using BepInEx.Unity.IL2CPP;
 using Tosox.ChamberAmmoInfo.Patches;
 
 namespace Tosox.ChamberAmmoInfo
 {
-    [BepInPlugin("de.tosox.chamberammoinfo", PluginName, PluginVersion)]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(ModInfo.ModGuid, ModInfo.Name, ModInfo.Version)]
+    [BepInDependency("com.sptushonka.core", "~5.0.0")]
+    public class Plugin : BasePlugin
     {
-        internal const string PluginName = "Chamber Ammo Info";
-        internal const string PluginVersion = "1.1.0";
-        internal const string PluginAuthor = "Tosox";
-        internal const string PluginSource = "https://github.com/Tosox/SPT-ChamberAmmoInfo";
-
-        internal void Awake()
+        public override void Load()
         {
             new CheckWeaponChamberPatch().Enable();
             new CheckUnderbarrelChamberPatch().Enable();
 
-            Logger.LogInfo("Plugin loaded successfully");
+            Log.LogInfo("Plugin loaded successfully");
         }
     }
 }
